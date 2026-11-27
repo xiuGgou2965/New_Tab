@@ -1,0 +1,61 @@
+*{
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+body{
+	width: 100%;
+	height: 100vh;
+	background-image: url("img/as.png");
+	background-repeat: no-repeat;
+	background-size: cover;
+	position: relative;
+	background-position: center;
+}
+.box{
+	display: block;
+	width: 40vw;
+	height: 20vw;
+	position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%,-50%);
+	text-align: center;
+}
+.time{
+	height: 16vh;
+	font-size: 7vw;
+	white-space: nowrap;
+	color: aliceblue;
+	letter-spacing: 1.5vw;
+	-webkit-text-stroke: 0.6px #333; 
+}
+.day{
+	font-size: 2vw;
+	white-space: nowrap; 
+	color: aliceblue;
+	 -webkit-text-stroke: 0.6px #333; 
+}
+.sercon{
+	border-radius: 50px;
+	display: flex;
+	background-color: white;
+	padding-left: 1vw;
+	padding-right: 1.5vw;
+	width: 100%;
+	height: 3vw;
+	margin-top: 3vw;
+	align-items: center
+}
+.sercon img{
+	width: 2vw;
+	height: 2vw;
+}
+input{
+	padding-left: 0.5vw;
+	flex: 1;
+	border: none;
+	height: 100%;
+	outline: none;
+	font-size: 1vw;
+}
