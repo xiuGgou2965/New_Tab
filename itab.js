@@ -13,8 +13,13 @@ function tick() {
 
   const d = new Date();
 
+  // 24 小时转 12 小时
+  const h24 = d.getHours();
+  const h12 = h24 % 12 || 12;
+  const ampm = h24 < 12 ? '上午' : '下午';
+
   timeEl.textContent =
-    `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    `${pad(h12)}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
   dateEl.textContent =
     `${d.getMonth() + 1}月${d.getDate()}日 星期${WEEK[d.getDay()]}`;
