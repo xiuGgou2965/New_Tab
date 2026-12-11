@@ -51,6 +51,28 @@ bgImg.src = BG_API;
 const inputEl = document.querySelector('#name');
 const formEl = document.querySelector('.sercon');
 
+// 搜索引擎：点左边的图标循环切换
+const ENGINES = [
+  { name: '必应', icon: './img/bing.png', url: 'https://www.bing.com/search?q=' },
+  { name: '百度', icon: './img/baidu.png', url: 'https://www.baidu.com/s?wd=' },
+  { name: '谷歌', icon: './img/google.png', url: 'https://www.google.com/search?q=' }
+];
+const engineEl = document.querySelector('#engine');
+let engineIndex = (Number(localStorage.getItem('engine')) || 0) % ENGINES.length;
+
+function showEngine() {
+  const e = ENGINES[engineIndex];
+  engineEl.src = e.icon;
+  engineEl.title = '当前：' + e.name + '，点击切换';
+}
+
+engineEl.addEventListener('click', () => {
+  engineIndex = (engineIndex + 1) % ENGINES.length;
+  localStorage.setItem('engine', engineIndex);
+  showEngine();
+});
+
+showEngine();
 
 formEl.addEventListener('submit', e => {
   e.preventDefault();  // 拦掉表单默认的刷新页面行为
@@ -59,5 +81,5 @@ formEl.addEventListener('submit', e => {
   if (!q) return;
 
   // encodeURIComponent 把中文/空格转成 URL 安全形式
-  window.location.href = `https://www.bing.com/search?q=${encodeURIComponent(q)}`;
+  window.location.href = ENGINES[engineIndex].url + encodeURIComponent(q);
 });
