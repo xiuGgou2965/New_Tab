@@ -26,12 +26,27 @@ function tick() {
 }
 
 tick();
-
 setInterval(tick, 1000);
 
-// ===== 搜索框：回车跳转 =====
-const inputEl = document.querySelector('#name');   // 输入框，值用 .value 读
-const formEl = document.querySelector('.sercon');  // form 元素，监听 submit
+
+
+// 壁纸
+const BG_API = 'https://uapis.cn/api/v1/image/bing-daily?resolution=4K';
+const bgImg = new Image();
+bgImg.onload = () => {
+  document.body.style.backgroundImage = `url("${BG_API}")`;
+};
+
+bgImg.onerror = () => console.warn('[iTab] 壁纸加载失败，改用本地背景');
+
+bgImg.src = BG_API;
+
+
+
+
+// 回车跳转
+const inputEl = document.querySelector('#name');
+const formEl = document.querySelector('.sercon');
 
 
 formEl.addEventListener('submit', e => {
