@@ -2,6 +2,7 @@
 
 const timeEl = document.querySelector('.time');
 const dateEl = document.querySelector('.date');
+const ampmEl = document.querySelector('.ampm');   // 时间左边那个小盒子
 
 
 
@@ -17,6 +18,8 @@ function tick() {
   const h24 = d.getHours();
   const h12 = h24 % 12 || 12;
   const ampm = h24 < 12 ? '上午' : '下午';
+
+  ampmEl.textContent = ampm;   // 把上午/下午放进小盒子
 
   timeEl.textContent =
     `${pad(h12)}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;

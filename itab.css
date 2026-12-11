@@ -4,9 +4,9 @@
 	box-sizing: border-box;
 }
 
-/* 0. 整页：铺背景图，内容水平居中、靠上 */
 body{
-	background-image: url('./img/as.png');
+	background-color: #1b2430;
+	background-image: url('https://uapis.cn/api/v1/image/bing-daily?resolution=1080');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -22,56 +22,62 @@ body{
 	flex-direction: column;
 	align-items: center;
 	width: 100%;
-	margin-top: 18vh;   /* 整组往下挪多少，改这个数 */
+	margin-top: 18vh;
 }
 
-/* 1. 时间 */
+.time-row{
+	display: flex;
+	align-items: baseline;
+	gap: clamp(8px, 0.55vw, 14px);
+}
+
+.ampm{
+	font-size: clamp(14px, 0.85vw, 22px);
+	color: white;
+	letter-spacing: 2px;
+	text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+
 .time{
-	/* clamp 三个数：最小 60px，平时按屏宽的 5.5% 变，最大不超过 96px */
-	font-size: clamp(60px, 5.5vw, 96px);
+	font-size: clamp(44px, 3.75vw, 96px);
 	color: white;
-	font-weight: 600;    /* 数字粗细，越大越粗 */
+	font-weight: 600;
 	letter-spacing: 4px;
-	text-shadow: 0 3px 10px rgba(0,0,0,0.5);  /* 给白字加黑影子，亮壁纸上看得清 */
+	text-shadow: 0 3px 10px rgba(0,0,0,0.5);
 }
 
-/* 2. 日期 */
 .day{
-	/* 同上：最小 18px，按 1.6vw 变，最大 26px */
-	font-size: clamp(18px, 1.6vw, 26px);
+	font-size: clamp(14px, 1vw, 26px);
 	color: white;
-	font-weight: 500;    /* 比时间细一点，显得轻盈 */
+	font-weight: 500;
 	letter-spacing: 3px;
-	margin-top: 12px;
-	text-shadow: 0 1px 4px rgba(0,0,0,0.9);  /* 给白字加黑影子，亮壁纸上看得清 */
+	margin-top: clamp(6px, 0.47vw, 12px);
+	text-shadow: 0 1px 4px rgba(0,0,0,0.9);
 }
 
-/* 3. 搜索框：深灰毛玻璃胶囊 */
 .sercon{
 	display: flex;
 	align-items: center;
-	width: 55%;          /* 占屏幕多宽，改这个数 */
-	max-width: 860px;    /* 最多这么宽，2K 屏上不会拉得太长 */
-	height: 50px;
-	margin-top: 40px;
-	background-color: rgba(0,0,0,0.6);   /* 深灰：红,绿,蓝,透明度，最后一位越小越透 */
-	backdrop-filter: blur(12px);          /* 毛玻璃：把背后的图糊掉，数字越大越糊 */
-	-webkit-backdrop-filter: blur(12px); /* 上面那行的备份，改数字时两行一起改 */
-	border: 1px solid rgba(255,255,255,0.6); /* 一圈白边，像玻璃片的反光 */
+	width: 34%;
+	max-width: 860px;
+	height: clamp(44px, 1.95vw, 50px);
+	margin-top: clamp(24px, 1.56vw, 40px);
+	background-color: rgba(28,32,38,0.82);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255,255,255,0.25);
 	border-radius: 32px;
-	padding: 0 22px;
-	box-shadow: 0 10px 30px rgba(0,0,0,0.35); /* 软影子：让框像浮在壁纸上 */
-	transition: all 0.3s;                 /* 下面聚焦时的变化不生硬 */
+	padding: 0 clamp(10px, 0.86vw, 22px);
+	box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+	transition: all 0.3s;
 }
 
-/* 点到输入框时，底色和白边都变明显一点 */
 .sercon:focus-within{
-	background-color: rgba(0,0,0,0.7);
-	border-color: rgba(255,255,255,0.75);
-	box-shadow: 0 12px 32px rgba(0,0,0,0.45);  /* 聚焦时影子更重，像浮得更高 */
+	background-color: rgba(28,32,38,0.88);
+	border-color: rgba(255,255,255,0.45);
+	box-shadow: 0 10px 28px rgba(0,0,0,0.35);
 }
 
-/* 输入框：排在放大镜后面，占满剩下的宽度 */
 .sercon input{
 	flex: 1;
 	height: 100%;
@@ -79,25 +85,23 @@ body{
 	outline: none;
 	background-color: transparent;
 	color: white;
-	font-size: 17px;
+	font-size: clamp(15px, 0.66vw, 17px);
 }
 .sercon input::placeholder{
-	color: gainsboro;   /* 提示文字的亮灰，想更亮换成 white */
+	color: gainsboro;
 }
 
-/* 搜索框里左边的放大镜 */
 .sercon-left{
 	display: flex;
 	align-items: center;
-	margin-right: 14px;   /* 图标和输入文字的距离 */
+	margin-right: clamp(10px, 0.55vw, 14px);
 }
 .sercon-left img{
-	width: 20px;
-	height: 20px;
-	filter: brightness(0) invert(1);  /* 把黑色图标变成白色 */
+	width: clamp(17px, 0.78vw, 20px);
+	height: clamp(17px, 0.78vw, 20px);
+	filter: brightness(0) invert(1);
 }
 
-/* 4. 小屏：时间放大、搜索框拉宽（clamp 已经给日期保了底） */
 @media screen and (max-width: 768px){
 	.time{ font-size: 8vw; }
 	.sercon{ width: 90%; }
